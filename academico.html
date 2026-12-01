@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Académico · Centro de Estudiantes UTN FRRQ</title>
+
+    <meta name="description" content="Servicios académicos UTN FRRQ. Formularios, licencias estudiantiles y calendario académico para estudiantes." />
+    <meta name="keywords" content="UTN, FRRQ, Académico, Formularios, Licencias Estudiantiles, Calendario, Trámites" />
+    <meta name="author" content="Bergesio Sebastián & Fernández María Eugenia" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="Spanish" />
+    <meta name="revisit-after" content="7 days" />
+    <link rel="canonical" href="https://tu-dominio.com/academico.html" />
+
+    <meta property="og:title" content="Académico · Centro de Estudiantes UTN FRRQ" />
+    <meta property="og:description" content="Servicios académicos UTN FRRQ. Formularios, licencias estudiantiles y calendario académico." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tu-dominio.com/academico.html" />
+    <meta property="og:image" content="https://tu-dominio.com/archivos/logo-utn-og.jpg" />
+    <meta property="og:site_name" content="CEUT FETI" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Académico · Centro de Estudiantes UTN FRRQ" />
+    <meta name="twitter:description" content="Servicios académicos UTN FRRQ. Formularios, licencias estudiantiles y calendario académico." />
+    <meta name="twitter:image" content="https://tu-dominio.com/archivos/logo-utn-og.jpg" />
+
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0A1628" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="/archivos/icon-192x192.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="preload" as="image" href="archivos/Logo CEUT_FETI.svg" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link id="chatbot-styles" rel="stylesheet" href="chatbot.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <a rel="noopener noreferrer" href="index.html" class="logo">
+                <div class="logo-icon">
+                    <img src="archivos/Logo CEUT_FETI.svg" alt="UTN FRRQ" decoding="async" fetchpriority="high" />
+                </div>
+                <div>
+                    <div class="logo-utn">CEUT FETI</div>
+                    <div class="logo-sub">Centro de Estudiantes</div>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a rel="noopener noreferrer" href="index.html">Inicio</a></li>
+                    <li><a rel="noopener noreferrer" href="campus.html">Campus</a></li>
+                    <li><a rel="noopener noreferrer" href="academico.html" class="active">Académico</a></li>
+                    <li><a rel="noopener noreferrer" href="servicios.html">Servicios</a></li>
+                    <li><a rel="noopener noreferrer" href="ayuda.html">Ayuda</a></li>
+                    <li>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            <button class="hamburger" aria-label="Menú" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap"></i> Académico</h1>
+            <p>Acceso rápido a todos los servicios y herramientas académicas</p>
+        </div>
+    </section>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="grid-3">
+
+                <!--  WhatsApp Ing. Electromecánica -->
+                <div class="panel-wrapper">
+                    <div class="card-asym panel-btn" id="btnWhatsappIng">
+                        <div class="icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+                        <h3>WhatsApp · Ing. Electromecánica</h3>
+                        <p>Grupos por año de la carrera de Ingeniería Electromecánica</p>
+                        <span class="badge-whatsapp">🔧 5 años</span>
+                        <button class="btn-desplegar" id="btnToggleWhatsappIng" style="margin-top:8px; width:100%;" aria-label="Ver grupos de Ing. Electromecánica">
+                            <span class="btn-desplegar-texto">
+                                <i class="fab fa-whatsapp"></i> Ver grupos de Ing. Electromecánica
+                            </span>
+                            <i class="fas fa-chevron-down toggle-icon" id="iconToggleWhatsappIng"></i>
+                        </button>
+                    </div>
+                    <div class="panel-flotante" id="panelWhatsappIng">
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🔧 1er Año - Ing. Electromecánica</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🔧 2do Año - Ing. Electromecánica</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🔧 3er Año - Ing. Electromecánica</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🔧 4to Año - Ing. Electromecánica</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🔧 5to Año - Ing. Electromecánica</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!--  WhatsApp Rural -->
+                <div class="panel-wrapper">
+                    <div class="card-asym panel-btn" id="btnWhatsappRural">
+                        <div class="icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+                        <h3>WhatsApp · Adm. Rural</h3>
+                        <p>Grupos por año de la Licenciatura en Administración Rural</p>
+                        <span class="badge-rural">🌿 4 años</span>
+                        <button class="btn-desplegar" id="btnToggleWhatsappRural" style="margin-top:8px; width:100%;" aria-label="Ver grupos de Adm. Rural">
+                            <span class="btn-desplegar-texto">
+                                <i class="fab fa-whatsapp"></i> Ver grupos de Adm. Rural
+                            </span>
+                            <i class="fas fa-chevron-down toggle-icon" id="iconToggleWhatsappRural"></i>
+                        </button>
+                    </div>
+                    <div class="panel-flotante" id="panelWhatsappRural">
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🌿 1er Año - Adm. Rural</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🌿 2do Año - Adm. Rural</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🌿 3er Año - Adm. Rural</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🌿 4to Año - Adm. Rural</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!--  WhatsApp Higiene -->
+                <div class="panel-wrapper">
+                    <div class="card-asym panel-btn" id="btnWhatsappHigiene">
+                        <div class="icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+                        <h3>WhatsApp · Higiene y Seg.</h3>
+                        <p>Grupos por año de la Licenciatura en Higiene y Seguridad</p>
+                        <span class="badge-higiene">🛡️ 2 años</span>
+                        <button class="btn-desplegar" id="btnToggleWhatsappHigiene" style="margin-top:8px; width:100%;" aria-label="Ver grupos de Higiene y Seguridad">
+                            <span class="btn-desplegar-texto">
+                                <i class="fab fa-whatsapp"></i> Ver grupos de Higiene y Seg.
+                            </span>
+                            <i class="fas fa-chevron-down toggle-icon" id="iconToggleWhatsappHigiene"></i>
+                        </button>
+                    </div>
+                    <div class="panel-flotante" id="panelWhatsappHigiene">
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🛡️ 1er Año - Higiene y Seguridad</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🛡️ 2do Año - Higiene y Seguridad</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!--  WhatsApp Industrial -->
+                <div class="panel-wrapper">
+                    <div class="card-asym panel-btn" id="btnWhatsappIndustrial">
+                        <div class="icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+                        <h3>WhatsApp · Ing. Industrial</h3>
+                        <p>Grupos por año de la carrera de Ingeniería Industrial</p>
+                        <span class="badge-industrial">🏭 5 años</span>
+                        <button class="btn-desplegar" id="btnToggleWhatsappIndustrial" style="margin-top:8px; width:100%;" aria-label="Ver grupos de Ing. Industrial">
+                            <span class="btn-desplegar-texto">
+                                <i class="fab fa-whatsapp"></i> Ver grupos de Ing. Industrial
+                            </span>
+                            <i class="fas fa-chevron-down toggle-icon" id="iconToggleWhatsappIndustrial"></i>
+                        </button>
+                    </div>
+                    <div class="panel-flotante" id="panelWhatsappIndustrial">
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🏭 1er Año - Ing. Industrial</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🏭 2do Año - Ing. Industrial</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🏭 3er Año - Ing. Industrial</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🏭 4to Año - Ing. Industrial</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">🏭 5to Año - Ing. Industrial</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!--  WhatsApp Mecatrónica -->
+                <div class="panel-wrapper">
+                    <div class="card-asym panel-btn" id="btnWhatsappMecatronica">
+                        <div class="icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+                        <h3>WhatsApp · Mecatrónica</h3>
+                        <p>Grupos por año de la Tecnicatura en Mecatrónica</p>
+                        <span class="badge-mecatronica">⚙️ 2.5 años</span>
+                        <button class="btn-desplegar" id="btnToggleWhatsappMecatronica" style="margin-top:8px; width:100%;" aria-label="Ver grupos de Mecatrónica">
+                            <span class="btn-desplegar-texto">
+                                <i class="fab fa-whatsapp"></i> Ver grupos de Mecatrónica
+                            </span>
+                            <i class="fas fa-chevron-down toggle-icon" id="iconToggleWhatsappMecatronica"></i>
+                        </button>
+                    </div>
+                    <div class="panel-flotante" id="panelWhatsappMecatronica">
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">⚙️ 1er Año - Mecatrónica</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">⚙️ 2do Año - Mecatrónica</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">⚙️ 3er Año - Mecatrónica</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!--  WhatsApp Logística -->
+                <div class="panel-wrapper">
+                    <div class="card-asym panel-btn" id="btnWhatsappLogistica">
+                        <div class="icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+                        <h3>WhatsApp · Logística</h3>
+                        <p>Grupos por año de la Tecnicatura en Logística</p>
+                        <span class="badge-logistica">📦 2.5 años</span>
+                        <button class="btn-desplegar" id="btnToggleWhatsappLogistica" style="margin-top:8px; width:100%;" aria-label="Ver grupos de Logística">
+                            <span class="btn-desplegar-texto">
+                                <i class="fab fa-whatsapp"></i> Ver grupos de Logística
+                            </span>
+                            <i class="fas fa-chevron-down toggle-icon" id="iconToggleWhatsappLogistica"></i>
+                        </button>
+                    </div>
+                    <div class="panel-flotante" id="panelWhatsappLogistica">
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">📦 1er Año - Logística</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">📦 2do Año - Logística</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">📦 3er Año - Logística</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!--  WhatsApp Programación -->
+                <div class="panel-wrapper">
+                    <div class="card-asym panel-btn" id="btnWhatsappProgramacion">
+                        <div class="icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+                        <h3>WhatsApp · Programación</h3>
+                        <p>Grupos por año de la Tecnicatura en Programación</p>
+                        <span class="badge-programacion">💻 2 años</span>
+                        <button class="btn-desplegar" id="btnToggleWhatsappProgramacion" style="margin-top:8px; width:100%;" aria-label="Ver grupos de Programación">
+                            <span class="btn-desplegar-texto">
+                                <i class="fab fa-whatsapp"></i> Ver grupos de Programación
+                            </span>
+                            <i class="fas fa-chevron-down toggle-icon" id="iconToggleWhatsappProgramacion"></i>
+                        </button>
+                    </div>
+                    <div class="panel-flotante" id="panelWhatsappProgramacion">
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">💻 1er Año - Programación</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="#" class="item item-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="item-nombre">💻 2do Año - Programación</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                    </div>
+                </div>
+
+		<!--  Formularios -->
+                <div class="panel-wrapper">
+                    <div class="card-asym panel-btn" id="btnFormularios">
+                        <div class="icon"><i class="fas fa-file-pdf"></i></div>
+                        <h3>Formularios</h3>
+                        <p>Solicitudes y trámites para estudiantes</p>
+                        <span class="badge">7</span>
+                        <button class="btn-desplegar" id="btnToggleFormularios" style="margin-top:8px; width:100%;" aria-label="Ver formularios">
+                            <span class="btn-desplegar-texto">
+                                <i class="fas fa-file-pdf"></i> Ver formularios disponibles
+                            </span>
+                            <i class="fas fa-chevron-down toggle-icon" id="iconToggleFormularios"></i>
+                        </button>
+                    </div>
+                    <div class="panel-flotante" id="panelFormularios">
+                        <a href="http://www.frrq.utn.edu.ar/wp-content/uploads/2019/09/Acad_Solicitud_de_aumento_de_inasistencias_permitidas_editable.pdf" class="item" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-file-pdf"></i>
+                            <span class="item-nombre">Aumento de Inasistencias Permitidas</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="http://www.frrq.utn.edu.ar/wp-content/uploads/2019/09/F-003-Acad_Solicitud_De_Equivalencias_editable.pdf" class="item" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-file-pdf"></i>
+                            <span class="item-nombre">Solicitud de Equivalencias</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="http://www.frrq.utn.edu.ar/wp-content/uploads/2019/09/F-058-Acad_Solicitud_de_Interrupci%C3%B3n_a_la_Licencia_editable-.pdf" class="item" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-file-pdf"></i>
+                            <span class="item-nombre">Interrupción a la Licencia</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="http://www.frrq.utn.edu.ar/wp-content/uploads/2019/09/F-059-Acad_Solicitud_de_Licencia_Estudiantil_editable.pdf" class="item" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-file-pdf"></i>
+                            <span class="item-nombre">Licencia Estudiantil</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="http://www.frrq.utn.edu.ar/wp-content/uploads/2019/09/F-056-Acad_Solicitud_De_renuncia_a_la_regularidad_en_materias_editable.pdf" class="item" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-file-pdf"></i>
+                            <span class="item-nombre">Renuncia a la Regularidad</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="http://www.frrq.utn.edu.ar/wp-content/uploads/2019/09/F-050-Acad_Solicitud_de_restitucion_de_condicion_de_alumno_regular_editable.pdf" class="item" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-file-pdf"></i>
+                            <span class="item-nombre">Restitución de Estudiante Regular</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                        <a href="http://www.frrq.utn.edu.ar/wp-content/uploads/2019/09/F-047-Acad_Solicitud_de_la_validaci%C3%B3n_del_cursado_editable.pdf" class="item" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-file-pdf"></i>
+                            <span class="item-nombre">Validación del Cursado</span>
+                            <i class="fas fa-external-link-alt item-icono"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!--  Logos UTN - MODAL -->
+                <div class="panel-wrapper">
+                    <div class="card-asym panel-btn" id="btnLogos">
+                        <div class="icon"><i class="fas fa-file-invoice"></i></div>
+                        <h3>Logos UTN</h3>
+                        <p>Repositorio de logos institucionales para descargar.</p>
+                        <span class="badge">11 logos</span>
+                        <button class="btn-desplegar" id="btnToggleLogos" style="margin-top:8px; width:100%;" aria-label="Ver repositorio de logos">
+                            <span class="btn-desplegar-texto">
+                                <i class="fas fa-file-invoice"></i> Ver repositorio de logos
+                            </span>
+                            <i class="fas fa-chevron-down toggle-icon" id="iconToggleLogos"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 10. Licencias -->
+                <div class="card-asym card-licencias" id="btnLicencias">
+                    <div class="icon"><i class="fas fa-file-contract"></i></div>
+                    <h3>Licencias Estudiantiles</h3>
+                    <p>Conocé las causales para solicitar una licencia y pausar tus actividades académicas sin perder tus derechos.</p>
+                    <span class="badge">Ordenanza 1705</span>
+                    <button class="btn-desplegar btn-desplegar-licencias" id="btnToggleLicencias" style="margin-top:8px; width:100%;" aria-label="Ver información de licencias">
+                        <span class="btn-desplegar-texto">
+                            <i class="fas fa-file-contract"></i> Ver información completa
+                        </span>
+                        <i class="fas fa-chevron-down toggle-licencias" id="iconToggleLicencias"></i>
+                    </button>
+                </div>
+
+                <!--  Reglamento -->
+                <div class="card-asym card-licencias" id="btnReglamento">
+                    <div class="icon"><i class="fas fa-book"></i></div>
+                    <h3>Reglamento de Estudio</h3>
+                    <p>Conocé tus derechos y obligaciones como estudiante: régimen de cursado, regularidad y exámenes.</p>
+                    <span class="badge">Ordenanza 1549</span>
+                    <button class="btn-desplegar btn-desplegar-licencias" id="btnToggleReglamento" style="margin-top:8px; width:100%;" aria-label="Ver reglamento completo">
+                        <span class="btn-desplegar-texto">
+                            <i class="fas fa-book"></i> Ver información completa
+                        </span>
+                        <i class="fas fa-chevron-down toggle-licencias" id="iconToggleReglamento"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== SECCIÓN LICENCIAS ===== -->
+            <div class="licencias-section" id="licenciasSeccion">
+                <div class="licencias-header">
+                    <div class="icono-grande"><i class="fas fa-file-contract"></i></div>
+                    <h2>
+                        Licencias Estudiantiles
+                        <span class="badge-ordenanza">Ordenanza 1705</span>
+                    </h2>
+                </div>
+                <div class="licencias-grid">
+                    <div class="licencias-col">
+                        <div class="bloque">
+                            <h4><i class="fas fa-question-circle"></i> ¿Qué es?</h4>
+                            <p>Es una norma de la <strong>UTN</strong> que dice:</p>
+                            <p style="font-style:italic; background:var(--card-bg); padding:8px 12px; border-radius:6px; border-left:3px solid var(--naranja); margin:6px 0 0;">
+                                "Si sos estudiante y por determinada situación no podés estudiar durante un tiempo, podés pedir una <strong>licencia estudiantil</strong> para pausar tus actividades académicas sin perder tus derechos."
+                            </p>
+                        </div>
+                        <div class="bloque">
+                            <h4><i class="fas fa-check-circle"></i> ¿Qué pasa si te dan la licencia?</h4>
+                            <p>Durante la licencia:</p>
+                            <ul>
+                                <li><i class="fas fa-check"></i> No perdés las condiciones académicas que ya tenías.</li>
+                                <li><i class="fas fa-check"></i> No se considera que hayas tenido un rendimiento negativo por ese período.</li>
+                                <li><i class="fas fa-check"></i> Si estabas cursando una materia, podés continuarla cuando vuelvas y conservar tus derechos para rendir las evaluaciones.</li>
+                                <li><i class="fas fa-check"></i> El tiempo que estés de licencia no se cuenta como tiempo de permanencia en la carrera.</li>
+                                <li><i class="fas fa-check"></i> La licencia no te quita una beca de ayuda económica de la UTN.</li>
+                            </ul>
+                        </div>
+                        <div class="bloque destacado">
+                            <h4><i class="fas fa-info-circle"></i> Importante</h4>
+                            <p>Mientras estás de licencia no podés realizar normalmente actividades académicas como cursar, rendir parciales o entregar trabajos. <strong>Sí se permite rendir finales</strong>, según la ordenanza.</p>
+                        </div>
+                    </div>
+                    <div class="licencias-col">
+                        <div class="bloque">
+                            <h4><i class="fas fa-list"></i> ¿Por qué motivos podés pedirla?</h4>
+                            <p>La ordenanza contempla, entre otros:</p>
+                            <table class="tabla-licencias">
+                                <tr><td>👷 Trabajo que te impida asistir</td><td>Según la situación laboral</td></tr>
+                                <tr><td>💍 Matrimonio</td><td>10 días hábiles</td></tr>
+                                <tr><td>🤰 Embarazo/maternidad</td><td>Hasta 90 días</td></tr>
+                                <tr><td>👶 Paternidad / progenitor no gestante</td><td>15 días</td></tr>
+                                <tr><td>👨‍👩‍👧 Adopción</td><td>Régimen especial</td></tr>
+                                <tr><td>🏥 Cuidar a un familiar enfermo</td><td>Hasta 20 días/año</td></tr>
+                                <tr><td>⚰️ Fallecimiento de familiar</td><td>3 a 5 días</td></tr>
+                                <tr><td>🏆 Eventos académicos/deportivos/culturales</td><td>Duración del evento</td></tr>
+                                <tr><td>🎓 Actividades de representación estudiantil</td><td>Hasta 30 días/año</td></tr>
+                                <tr><td>✈️ Intercambio académico</td><td>Hasta 12 meses</td></tr>
+                                <tr><td>🩹 Enfermedad o lesión de corto tratamiento</td><td>Hasta 45 días/año</td></tr>
+                                <tr><td>🏥 Enfermedad o lesión de largo tratamiento</td><td>Hasta 2 años</td></tr>
+                                <tr><td>🫀 Donación de órganos</td><td>Hasta 30 días antes + 60 después</td></tr>
+                            </table>
+                        </div>
+                        <div class="bloque">
+                            <h4><i class="fas fa-clipboard-list"></i> ¿Cómo solicitarla?</h4>
+                            <ol class="lista-pasos-lic">
+                                <li>Hacer una solicitud formal.</li>
+                                <li>Explicar por qué necesitás la licencia.</li>
+                                <li>Presentar los documentos que demuestren la situación a <strong>Alumnado / Secretaría Académica</strong>.</li>
+                                <li>La solicitud pasa por las autoridades correspondientes de tu Facultad Regional.</li>
+                                <li>Finalmente se decide si se otorga.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div class="licencias-footer">
+                    <a rel="noopener noreferrer" href="archivos/Ord 1705 Licencias Estudiantiles.pdf" target="_blank" class="btn-ordenanza-lic">
+                        <i class="fas fa-file-pdf"></i> Descargar Ordenanza 1705
+                    </a>
+                    <button class="cerrar-licencias" id="btnCerrarLicencias">
+                        <i class="fas fa-times"></i> Cerrar información
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== SECCIÓN REGLAMENTO ===== -->
+            <div class="licencias-section" id="reglamentoSeccion">
+                <div class="licencias-header">
+                    <div class="icono-grande"><i class="fas fa-book"></i></div>
+                    <h2>
+                        Reglamento de Estudio
+                        <span class="badge-ordenanza">Ordenanza 1549</span>
+                    </h2>
+                </div>
+                <div class="licencias-grid">
+                    <div class="licencias-col">
+                        <div class="bloque">
+                            <h4><i class="fas fa-question-circle"></i> ¿Qué es?</h4>
+                            <p>Es la norma de la <strong>UTN</strong> que regula la vida académica de los estudiantes de carreras de grado. Define tus derechos, obligaciones y las condiciones para cursar, rendir y promocionar las materias.</p>
+                        </div>
+                        <div class="bloque">
+                            <h4><i class="fas fa-user-graduate"></i> Condición de alumno</h4>
+                            <p>El reglamento establece distintas situaciones académicas según el cumplimiento de los requisitos de cada materia:</p>
+                            <ul>
+                                <li><i class="fas fa-check"></i> <strong>Alumno regular:</strong> cumple con asistencia y evaluaciones.</li>
+                                <li><i class="fas fa-check"></i> <strong>Alumno libre:</strong> no alcanzó la regularidad, pero puede rendir bajo ciertas condiciones.</li>
+                                <li><i class="fas fa-check"></i> <strong>Alumno vocacional:</strong> cursa sin aspirar al título.</li>
+                            </ul>
+                        </div>
+                        <div class="bloque destacado">
+                            <h4><i class="fas fa-info-circle"></i> Importante</h4>
+                            <p>Ante cualquier duda sobre tu situación académica, consultá siempre con <strong>Alumnado / Secretaría Académica</strong> o acercate al Centro de Estudiantes.</p>
+                        </div>
+                    </div>
+                    <div class="licencias-col">
+                        <div class="bloque">
+                            <h4><i class="fas fa-list"></i> Temas que regula</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Inscripción a materias y exámenes.</li>
+                                <li><i class="fas fa-check"></i> Régimen de cursado y asistencia.</li>
+                                <li><i class="fas fa-check"></i> Evaluaciones, parciales y recuperatorios.</li>
+                                <li><i class="fas fa-check"></i> Condiciones de regularidad y promoción.</li>
+                                <li><i class="fas fa-check"></i> Exámenes finales y turnos.</li>
+                                <li><i class="fas fa-check"></i> Equivalencias y validación de cursado.</li>
+                                <li><i class="fas fa-check"></i> Situaciones especiales del estudiante.</li>
+                            </ul>
+                        </div>
+                        <div class="bloque">
+                            <h4><i class="fas fa-clipboard-list"></i> ¿Dónde consultar?</h4>
+                            <p>El texto completo está disponible en la ordenanza oficial. Podés descargarla desde el botón de abajo o consultarla en <strong>Alumnado</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="licencias-footer">
+                    <a rel="noopener noreferrer" href="archivos/Ord-1549-Reglamento-de-Estudio-para-Carreras-de-Grado.pdf" target="_blank" class="btn-ordenanza-lic">
+                        <i class="fas fa-file-pdf"></i> Descargar Ordenanza 1549
+                    </a>
+                    </button>
+                    <a rel="noopener noreferrer" href="archivos/Reglamento De Estudio-FRRQ.pdf" target="_blank" class="btn-ordenanza-lic">
+                        <i class="fas fa-file-pdf"></i> Descargar Reglamento De Estudio FRRQ
+                    </a>
+                    <button class="cerrar-licencias" id="btnCerrarReglamento">
+                        <i class="fas fa-times"></i> Cerrar información
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== CALENDARIO ===== -->
+            <div class="calendario-section" id="calendario">
+                <div class="titulo-calendario">
+                    <i class="fas fa-calendar-alt"></i> Calendario Académico
+                </div>
+                <div class="calendario-wrapper">
+                    <iframe src="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;ctz=America%2FArgentina%2FBuenos_Aires&amp;showPrint=0&amp;showCalendars=0&amp;title=Biblioteca&amp;src=YmlibGlvdGVjYS5mcnJxQGdtYWlsLmNvbQ&amp;src=NDM0NTA3OTg0OTBiNDhhZTU4ZDViZWE4ZTkzZGZmM2RiZGRhYzk5MGY4MWU1ZGEzZDIzNDkxZTc3MDRkZjFlN0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%23d50000&amp;color=%230b8043"
+                    style="border-width:0;" width="100%" height="500" frameborder="0" scrolling="no" loading="lazy">
+                </iframe>
+            </div>
+            <div class="link-calendario">
+                <a href="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;ctz=America%2FArgentina%2FBuenos_Aires&amp;showPrint=0&amp;showCalendars=0&amp;title=Biblioteca&amp;src=YmlibGlvdGVjYS5mcnJxQGdtYWlsLmNvbQ&amp;src=NDM0NTA3OTg0OTBiNDhhZTU4ZDViZWE4ZTkzZGZmM2RiZGRhYzk5MGY4MWU1ZGEzZDIzNDkxZTc3MDRkZjFlN0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%23d50000&amp;color=%230b8043" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-external-link-alt"></i> Abrir calendario en nueva ventana
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MODAL DE LOGOS ===== -->
+    <div class="modal-overlay" id="modalLogos">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-invoice"></i> Repositorio de Logos UTN</h2>
+                <button class="modal-close" id="modalClose" aria-label="Cerrar modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/Logo_CEUT_FETI.png" alt="Logo CEUT FETI" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">CEUT FETI</div><div class="detalle">Logo del Centro de Estudiantes</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/Logo_CEUT_FETI.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/Logo_CEUT_FETI.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/Logo_nuevo_UTN.png" alt="Logo nuevo UTN" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">Logo Nuevo UTN</div><div class="detalle">Versión actualizada del logo UTN</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/Logo_nuevo_UTN.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/Logo_nuevo UTN.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/LogoUTN-azul-HQ.png" alt="Logo UTN Azul HQ" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">UTN Azul HQ</div><div class="detalle">Logo UTN en azul - Alta calidad</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-azul-HQ.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-azul-HQ.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/LogoUTN-blanco-HQ.png" alt="Logo UTN Blanco HQ" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">UTN Blanco HQ</div><div class="detalle">Logo UTN en blanco - Alta calidad</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-blanco-HQ.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-blanco-HQ.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/LogoUTN-negro-HQ.png" alt="Logo UTN Negro HQ" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">UTN Negro HQ</div><div class="detalle">Logo UTN en negro - Alta calidad</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-negro-HQ.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-negro-HQ.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/LogoUTNReco-azul-HQ.png" alt="Logo UTN Reco Azul HQ" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">UTN Reco Azul HQ</div><div class="detalle">Logo UTN Reconquista en azul</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTNReco-azul-HQ.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTNReco-azul-HQ.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/LogoUTNReco-blanco-HQ.png" alt="Logo UTN Reco Blanco HQ" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">UTN Reco Blanco HQ</div><div class="detalle">Logo UTN Reconquista en blanco</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTNReco-blanco-HQ.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTNReco-blanco-HQ.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/LogoUTNReco-negro-HQ.png" alt="Logo UTN Reco Negro HQ" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">UTN Reco Negro HQ</div><div class="detalle">Logo UTN Reconquista en negro</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTNReco-negro-HQ.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTNReco-negro-HQ.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/LogoUTN-vertical-azul-1.png" alt="Logo UTN Vertical Azul" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">UTN Vertical Azul</div><div class="detalle">Logo UTN vertical en azul</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-vertical-azul-1.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-vertical-azul-1.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/LogoUTN-vertical-blanco-1.png" alt="Logo UTN Vertical Blanco" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">UTN Vertical Blanco</div><div class="detalle">Logo UTN vertical en blanco</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-vertical-blanco-1.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-vertical-blanco-1.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <div class="preview"><img src="archivos/Repositorio Logos/LogoUTN-vertical-negro-2.png" alt="Logo UTN Vertical Negro" loading="lazy" /></div>
+                    <div class="info"><div class="nombre">UTN Vertical Negro</div><div class="detalle">Logo UTN vertical en negro</div></div>
+                    <div class="acciones">
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-vertical-negro-2.png" download class="btn-png"><i class="fas fa-download"></i> PNG</a>
+                        <a rel="noopener noreferrer" href="archivos/Repositorio Logos/LogoUTN-vertical-negro-2.svg" download class="btn-svg"><i class="fas fa-download"></i> SVG</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div>
+                <div class="footer-logo"><i class="fas fa-graduation-cap"></i>UTN FRRQ</div>
+                <p class="footer-desc">Universidad Tecnológica Nacional · Facultad Regional Reconquista · Formando profesionales desde 1959.</p>
+                <div class="footer-social">
+                    <a rel="noopener noreferrer" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a rel="noopener noreferrer" href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a rel="noopener noreferrer" href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Links Útiles</h4>
+                <ul>
+                    <li><a href="https://frrq.cvg.utn.edu.ar/" target="_blank" rel="noopener noreferrer">Moodle</a></li>
+                    <li><a href="https://www3.frrq.utn.edu.ar/sysacadweb/loginalumno.asp" target="_blank" rel="noopener noreferrer">SYSACAD</a></li>
+                    <li><a href="https://www.frrq.utn.edu.ar/biblioteca-ing-alcides-martinez/" target="_blank" rel="noopener noreferrer">Biblioteca</a></li>
+                    <li><a href="https://www.frrq.utn.edu.ar" target="_blank" rel="noopener noreferrer">UTN FRRQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> feticeut@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> +54 3482 211788</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Calle 44 Nº 1000</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ubicación</h4>
+                <div class="footer-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d6969.241812949353!2d-59.66433200000001!3d-29.146370000000005!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x944eb070e4b85b65%3A0x2aae9b3904deeb0f!2sUTN%20-%20Facultad%20Regional%20Reconquista!5e0!3m2!1ses!2sus!4v1785991252262!5m2!1ses!2sus"
+                    width="100%" height="140" style="border:0; border-radius:8px;" allowfullscreen="" loading="lazy">
+                </iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <div class="container">
+                <p><i class="fas fa-code"></i> Desarrollado por <strong>Bergesio Sebastián</strong> &amp; <strong>Fernández María Eugenia</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"><p>&copy; 2026 UTN FRRQ · Todos los derechos reservados</p></div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== DETECCIÓN DE DISPOSITIVO =====
+        (function() {
+            const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            if (isTouch) document.documentElement.classList.add('touch-device');
+
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            if (isIOS) document.documentElement.classList.add('ios');
+
+            const isAndroid = /Android/.test(navigator.userAgent);
+            if (isAndroid) document.documentElement.classList.add('android');
+
+            function setVH() {
+                const vh = window.innerHeight * 0.01;
+                document.documentElement.style.setProperty('--vh', `${vh}px`);
+            }
+            setVH();
+            window.addEventListener('resize', setVH);
+            window.addEventListener('orientationchange', () => setTimeout(setVH, 100));
+        })();
+
+        // ===== TEMA =====
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            setTheme(savedTheme);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            setTheme('dark');
+        } else {
+            setTheme('light');
+        }
+
+        themeToggle.addEventListener('click', function() {
+            const current = document.documentElement.getAttribute('data-theme');
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        // ===== HAMBURGER MEJORADO =====
+        const hamburger = document.querySelector('.hamburger');
+        const mainNav = document.querySelector('.main-nav');
+
+        if (hamburger && mainNav) {
+            hamburger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                mainNav.classList.toggle('open');
+                hamburger.setAttribute('aria-expanded', mainNav.classList.contains('open'));
+            });
+
+            document.querySelectorAll('.nav-list a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 820) {
+                        mainNav.classList.remove('open');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+
+            document.addEventListener('click', function(event) {
+                const isClickInside = mainNav.contains(event.target) || hamburger.contains(event.target);
+                if (!isClickInside && window.innerWidth <= 820) {
+                    mainNav.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (window.innerWidth > 820) {
+                        mainNav.classList.remove('open');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                    }
+                }, 150);
+            });
+        }
+
+        // ===== SETUP PANELES FLOTANTES =====
+        function setupPanel(cardId, panelId, iconId, toggleBtnId) {
+            const card = document.getElementById(cardId);
+            const panel = document.getElementById(panelId);
+            const icon = document.getElementById(iconId);
+            const toggleBtn = document.getElementById(toggleBtnId);
+
+            if (!card || !panel || !icon) return;
+
+            function toggle() {
+                panel.classList.toggle('visible');
+                card.classList.toggle('abierto');
+                if (toggleBtn) toggleBtn.classList.toggle('abierto');
+                if (panel.classList.contains('visible')) {
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            }
+
+            card.addEventListener('click', function(e) {
+                if (toggleBtn && toggleBtn.contains(e.target)) return;
+                toggle();
+            });
+
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggle();
+                });
+            }
+
+            document.addEventListener('click', function(event) {
+                const wrapper = card.closest('.panel-wrapper');
+                if (wrapper && !wrapper.contains(event.target)) {
+                    panel.classList.remove('visible');
+                    card.classList.remove('abierto');
+                    if (toggleBtn) toggleBtn.classList.remove('abierto');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+
+            panel.querySelectorAll('.item').forEach(function(item) {
+                item.addEventListener('click', function() {
+                    panel.classList.remove('visible');
+                    card.classList.remove('abierto');
+                    if (toggleBtn) toggleBtn.classList.remove('abierto');
+                    icon.style.transform = 'rotate(0deg)';
+                });
+            });
+        }
+
+        setupPanel('btnFormularios', 'panelFormularios', 'iconToggleFormularios', 'btnToggleFormularios');
+        setupPanel('btnWhatsappIng', 'panelWhatsappIng', 'iconToggleWhatsappIng', 'btnToggleWhatsappIng');
+        setupPanel('btnWhatsappRural', 'panelWhatsappRural', 'iconToggleWhatsappRural', 'btnToggleWhatsappRural');
+        setupPanel('btnWhatsappHigiene', 'panelWhatsappHigiene', 'iconToggleWhatsappHigiene', 'btnToggleWhatsappHigiene');
+        setupPanel('btnWhatsappIndustrial', 'panelWhatsappIndustrial', 'iconToggleWhatsappIndustrial', 'btnToggleWhatsappIndustrial');
+        setupPanel('btnWhatsappMecatronica', 'panelWhatsappMecatronica', 'iconToggleWhatsappMecatronica', 'btnToggleWhatsappMecatronica');
+        setupPanel('btnWhatsappLogistica', 'panelWhatsappLogistica', 'iconToggleWhatsappLogistica', 'btnToggleWhatsappLogistica');
+        setupPanel('btnWhatsappProgramacion', 'panelWhatsappProgramacion', 'iconToggleWhatsappProgramacion', 'btnToggleWhatsappProgramacion');
+
+        // ===== MODAL LOGOS =====
+        const btnLogos = document.getElementById('btnLogos');
+        const modalLogos = document.getElementById('modalLogos');
+        const modalClose = document.getElementById('modalClose');
+        const iconToggleLogos = document.getElementById('iconToggleLogos');
+        const btnToggleLogos = document.getElementById('btnToggleLogos');
+
+        function openModal() {
+            modalLogos.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.body.style.position = 'fixed';
+            document.body.style.width = '100%';
+        }
+
+        function closeModal() {
+            modalLogos.classList.remove('active');
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.width = '';
+            if (btnToggleLogos) btnToggleLogos.classList.remove('abierto');
+            if (iconToggleLogos) iconToggleLogos.style.transform = 'rotate(0deg)';
+        }
+
+        if (btnLogos) {
+            btnLogos.addEventListener('click', function(e) {
+                if (btnToggleLogos && btnToggleLogos.contains(e.target)) return;
+                openModal();
+            });
+        }
+
+        if (btnToggleLogos) {
+            btnToggleLogos.addEventListener('click', function(e) {
+                e.stopPropagation();
+                openModal();
+            });
+        }
+
+        if (modalClose) modalClose.addEventListener('click', closeModal);
+
+        if (modalLogos) {
+            modalLogos.addEventListener('click', function(e) {
+                if (e.target === modalLogos) closeModal();
+            });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modalLogos && modalLogos.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // ===== LICENCIAS =====
+        const btnLicencias = document.getElementById('btnLicencias');
+        const btnToggleLicencias = document.getElementById('btnToggleLicencias');
+        const seccionLicencias = document.getElementById('licenciasSeccion');
+        const iconToggleLicencias = document.getElementById('iconToggleLicencias');
+        const btnCerrarLicencias = document.getElementById('btnCerrarLicencias');
+
+        let licenciasAbierto = false;
+
+        function toggleLicencias() {
+            licenciasAbierto = !licenciasAbierto;
+            seccionLicencias.classList.toggle('visible');
+            btnLicencias.classList.toggle('abierto');
+            if (btnToggleLicencias) btnToggleLicencias.classList.toggle('abierto');
+
+            if (licenciasAbierto) {
+                iconToggleLicencias.style.transform = 'rotate(180deg)';
+                setTimeout(() => {
+                    seccionLicencias.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            } else {
+                iconToggleLicencias.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        btnLicencias.addEventListener('click', function(e) {
+            if (btnToggleLicencias && btnToggleLicencias.contains(e.target)) return;
+            toggleLicencias();
+        });
+
+        if (btnToggleLicencias) {
+            btnToggleLicencias.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleLicencias();
+            });
+        }
+
+        btnCerrarLicencias.addEventListener('click', function() {
+            if (licenciasAbierto) toggleLicencias();
+        });
+
+        // ===== REGLAMENTO =====
+        const btnReglamento = document.getElementById('btnReglamento');
+        const btnToggleReglamento = document.getElementById('btnToggleReglamento');
+        const seccionReglamento = document.getElementById('reglamentoSeccion');
+        const iconToggleReglamento = document.getElementById('iconToggleReglamento');
+        const btnCerrarReglamento = document.getElementById('btnCerrarReglamento');
+
+        let reglamentoAbierto = false;
+
+        function toggleReglamento() {
+            reglamentoAbierto = !reglamentoAbierto;
+            seccionReglamento.classList.toggle('visible');
+            btnReglamento.classList.toggle('abierto');
+            if (btnToggleReglamento) btnToggleReglamento.classList.toggle('abierto');
+
+            if (reglamentoAbierto) {
+                iconToggleReglamento.style.transform = 'rotate(180deg)';
+                setTimeout(() => {
+                    seccionReglamento.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            } else {
+                iconToggleReglamento.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        btnReglamento.addEventListener('click', function(e) {
+            if (btnToggleReglamento && btnToggleReglamento.contains(e.target)) return;
+            toggleReglamento();
+        });
+
+        if (btnToggleReglamento) {
+            btnToggleReglamento.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleReglamento();
+            });
+        }
+
+        btnCerrarReglamento.addEventListener('click', function() {
+            if (reglamentoAbierto) toggleReglamento();
+        });
+
+        // ===== AJUSTAR CALENDARIO RESPONSIVE =====
+        function ajustarAlturaCalendario() {
+            const iframe = document.querySelector('.calendario-wrapper iframe');
+            if (!iframe) return;
+            if (window.innerWidth <= 480) {
+                iframe.style.height = '340px';
+            } else if (window.innerWidth <= 640) {
+                iframe.style.height = '380px';
+            } else if (window.innerWidth <= 820) {
+                iframe.style.height = '420px';
+            } else {
+                iframe.style.height = '500px';
+            }
+        }
+        ajustarAlturaCalendario();
+        window.addEventListener('resize', ajustarAlturaCalendario);
+
+        // ===== CERRAR MODAL EN LANDSCAPE =====
+        window.addEventListener('orientationchange', () => {
+            if (modalLogos && modalLogos.classList.contains('active') && window.innerHeight < 500) {
+                closeModal();
+            }
+        });
+
+        // ===== SERVICE WORKER =====
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => console.log('SW registrado:', registration))
+                    .catch(error => console.log('Error SW:', error));
+            });
+        }
+    </script>
+
+    <script src="js/effects.js" defer></script>
+    <script src="chatbot.js" defer></script>
+</body>
+</html>
