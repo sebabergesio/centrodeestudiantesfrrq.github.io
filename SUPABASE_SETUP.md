@@ -1,6 +1,20 @@
 # Configuración del buzón (Supabase + GitHub Pages)
 
-El sitio funciona con **modo demostración** hasta completar esta guía. En modo demo los mensajes y tutorías se guardan solo en el navegador.
+## Estado actual (ya configurado)
+
+- Proyecto Supabase: `ceut-feti` (organización `CEUT FETI`), región `East US (Ohio)`, plan Free.
+- URL: `https://buwfxnrpiwgvzhcfaymz.supabase.co`
+- `js/config.js` ya contiene la URL y la clave publishable.
+- Base de datos creada con `supabase/schema.sql` y usuario del panel creado en Supabase Auth.
+- Sitio publicado en `https://sebabergesio.github.io/centrodeestudiantesfrrq.github.io/`
+  - Campus: `/campus.html`
+  - Panel de gestión: `/admin.html`
+
+Si borrás `js/config.js` o dejás los valores de ejemplo, la página vuelve al modo demostración: los mensajes y tutorías se guardan solo en el navegador.
+
+---
+
+La guía de abajo sirve para recrear el proyecto desde cero.
 
 ## 1. Crear el proyecto
 
