@@ -349,7 +349,7 @@
         html += '<span class="ceut-chip ceut-chip-naranja"><i class="fas fa-tag"></i>' + escapar(m.tipo) + '</span>';
         html += '<span class="ceut-chip"><i class="fas fa-folder-open"></i>' + escapar(m.categoria) + '</span>';
         html += '</div><div><span class="ceut-estado" data-estado="' + escapar(m.estado) + '">' + escapar(estado) + '</span>';
-        if (m.codigo) html += '<div class="ceut-mensaje-fecha">' + escapar(m.codigo) + '</div>';
+        html += '<div class="ceut-mensaje-fecha">Centro de Estudiante</div>';
         if (m.fecha || m.created_at) html += '<div class="ceut-mensaje-fecha">' + escapar(fecha(m.fecha || m.created_at)) + '</div>';
         html += '</div></div>';
         html += '<p class="ceut-mensaje-texto">' + escapar(m.mensaje) + '</p>';

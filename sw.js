@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ceut-feti-v5';
+const CACHE_NAME = 'ceut-feti-v6';
 const urlsToCache = [
     './',
     './index.html',
