@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel de gestión · Centro de Estudiantes UTN FRRQ</title>
+    <meta name="description" content="Panel de gestión del Centro de Estudiantes UTN FRRQ." />
+
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0A1628" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/campus.css" />
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <img src="archivos/Logo CEUT_FETI.svg" alt="UTN FRRQ" decoding="async" />
+                </div>
+                <div>
+                    <div class="logo-utn">CEUT FETI</div>
+                    <div class="logo-sub">Centro de Estudiantes</div>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="campus.html">Campus</a></li>
+                    <li><a href="academico.html">Académico</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="ayuda.html">Ayuda</a></li>
+                    <li><button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"><i class="fas fa-moon"></i></button></li>
+                </ul>
+            </nav>
+            <button class="hamburger" aria-label="Menú" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-shield-halved"></i> Panel de gestión</h1>
+            <p>Respondé quejas y propuestas, y administrá el listado de tutorías.</p>
+        </div>
+    </section>
+
+    <section class="page-content">
+        <div class="container">
+
+            <div class="admin-login" id="adminLogin">
+                <h2><i class="fas fa-lock"></i> Ingreso del centro</h2>
+                <p>Acceso exclusivo para miembros del Centro de Estudiantes.</p>
+                <div class="admin-alerta" id="adminError"></div>
+                <form class="ceut-form" id="adminLoginForm">
+                    <div class="ceut-field">
+                        <label for="adminEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input class="ceut-input" type="email" id="adminEmail" autocomplete="username" required placeholder="correo@ejemplo.com" />
+                    </div>
+                    <div class="ceut-field">
+                        <label for="adminPassword"><i class="fas fa-key"></i> Contraseña</label>
+                        <input class="ceut-input" type="password" id="adminPassword" autocomplete="current-password" required placeholder="••••••••" />
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-right-to-bracket"></i> Ingresar</button>
+                </form>
+            </div>
+
+            <div id="adminPanel" style="display:none">
+
+                <div class="ceut-demo-notice" id="adminDemoNotice" style="display:none">
+                    <i class="fas fa-flask"></i>
+                    <span>Modo demo: los datos se guardan solo en este navegador y cualquier email/contraseña permite ingresar.</span>
+                </div>
+
+                <div class="admin-cab">
+                    <h2><i class="fas fa-gauge-high"></i> Panel</h2>
+                    <div>
+                        <span class="ceut-estado-envio" id="adminStatus"></span>
+                        <button type="button" class="admin-btn" id="adminLogout"><i class="fas fa-right-from-bracket"></i> Cerrar sesión</button>
+                    </div>
+                </div>
+
+                <div class="admin-seccion">
+                    <h3><i class="fas fa-comment-dots"></i> Quejas y propuestas <span id="adminMensajesCount" class="ceut-tutor-nombre"></span></h3>
+                    <div class="admin-toolbar">
+                        <select class="ceut-select" id="adminFiltroEstado">
+                            <option value="">Todos los estados</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="en_revision">En revisión</option>
+                            <option value="respondido">Respondido</option>
+                        </select>
+                    </div>
+                    <div id="adminMensajes"></div>
+                </div>
+
+                <div class="admin-seccion">
+                    <h3><i class="fas fa-chalkboard-user"></i> Tutorías</h3>
+                    <form class="admin-toolbar" id="adminTutoriaForm">
+                        <input class="ceut-input" id="tMateria" placeholder="Materia" maxlength="120" required />
+                        <input class="ceut-input" id="tTutor" placeholder="Tutor/a" maxlength="120" required />
+                        <input class="ceut-input" id="tHorario" placeholder="Horario (ej. Lunes 18:00)" maxlength="160" required />
+                        <button type="submit" class="admin-btn ceut-primario"><i class="fas fa-plus"></i> Agregar</button>
+                    </form>
+                    <div class="admin-tutorias-lista" id="adminTutorias"></div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div>
+                <div class="footer-logo"><i class="fas fa-graduation-cap"></i>UTN FRRQ</div>
+                <p class="footer-desc">Universidad Tecnológica Nacional · Facultad Regional Reconquista.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links Útiles</h4>
+                <ul>
+                    <li><a href="campus.html">Campus Virtual</a></li>
+                    <li><a href="ayuda.html">Ayuda</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById('themeToggle');
+            function setTheme(t) {
+                document.documentElement.setAttribute('data-theme', t);
+                localStorage.setItem('theme', t);
+                var icon = toggle && toggle.querySelector('i');
+                if (icon) icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            }
+            var guardado = localStorage.getItem('theme');
+            if (guardado) setTheme(guardado);
+            else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+            else setTheme('light');
+            if (toggle) toggle.addEventListener('click', function () {
+                setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+            });
+
+            var hamburger = document.querySelector('.hamburger');
+            var nav = document.querySelector('.main-nav');
+            if (hamburger && nav) {
+                hamburger.addEventListener('click', function () {
+                    nav.classList.toggle('open');
+                    hamburger.setAttribute('aria-expanded', nav.classList.contains('open'));
+                });
+            }
+
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('sw.js').catch(function () {});
+                });
+            }
+        })();
+    </script>
+    <script src="js/config.js"></script>
+    <script src="js/campus.js" defer></script>
+    <script src="js/admin.js" defer></script>
+</body>
+</html>

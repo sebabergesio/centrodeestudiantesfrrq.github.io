@@ -25,7 +25,7 @@
     <meta name="twitter:description" content="Portal del Centro de Estudiantes UTN FRRQ. Accedé a Moodle, SYSACAD, trámites y toda la información universitaria." />
     <meta name="twitter:image" content="https://tu-dominio.com/archivos/logo-utn-og.jpg" />
 
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#0A1628" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -361,7 +361,7 @@
         // ===== SERVICE WORKER =====
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
+                navigator.serviceWorker.register('sw.js')
                     .then(registration => console.log('SW registrado:', registration))
                     .catch(error => console.log('Error SW:', error));
             });

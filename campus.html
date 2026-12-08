@@ -25,7 +25,7 @@
     <meta name="twitter:description" content="Campus Virtual UTN FRRQ. Tutorías, cursos gratuitos, quejas y propuestas para estudiantes." />
     <meta name="twitter:image" content="https://tu-dominio.com/archivos/logo-utn-og.jpg" />
 
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#0A1628" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <link id="chatbot-styles" rel="stylesheet" href="chatbot.css" />
     <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/campus.css" />
 
 </head>
 <body>
@@ -102,40 +103,115 @@
 
             <!-- TAB 1: Quejas -->
             <div id="tab-quejas" class="tab-content-campus active">
+
+                <div class="ceut-demo-notice" id="ceutDemoNotice">
+                    <i class="fas fa-flask"></i>
+                    <span>Modo demostración: los mensajes se guardan solo en este navegador. Configurá Supabase en <code>js/config.js</code> para activar el buzón real.</span>
+                </div>
+
                 <div class="grid-2">
                     <div class="card-white">
                         <h3><i class="fas fa-pen"></i> Enviar Queja o Propuesta</h3>
                         <p style="font-size:0.8rem; color:var(--texto-claro); margin-bottom:12px;">
                             <i class="fas fa-lock"></i> Anónimo · <i class="fas fa-clock"></i> Revisión semanal
                         </p>
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe1qVreliO0O-VEeY2p8Hpz-jT7tFPw4RzKQaYjfTTI9MawNA/viewform" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                            <i class="fas fa-external-link-alt"></i> Abrir formulario
-                        </a>
+
+                        <div class="ceut-confirmacion" id="qConfirmacion">
+                            <strong><i class="fas fa-circle-check"></i> ¡Mensaje enviado!</strong>
+                            Guardá tu número de ticket para consultar la respuesta:
+                            <span class="ceut-ticket" id="qTicket">CEUT-00000</span>
+                        </div>
+
+                        <form class="ceut-form" id="quejaForm" novalidate>
+                            <div class="ceut-fila">
+                                <div class="ceut-field">
+                                    <label for="qTipo"><i class="fas fa-tag"></i> Tipo de mensaje *</label>
+                                    <select class="ceut-select" id="qTipo" required>
+                                        <option value="">Elegí una opción</option>
+                                        <option value="Queja">Queja</option>
+                                        <option value="Propuesta">Propuesta</option>
+                                        <option value="Sugerencia">Sugerencia</option>
+                                        <option value="Consulta">Consulta</option>
+                                    </select>
+                                </div>
+                                <div class="ceut-field">
+                                    <label for="qCategoria"><i class="fas fa-folder-open"></i> Categoría *</label>
+                                    <select class="ceut-select" id="qCategoria" required>
+                                        <option value="">Elegí una opción</option>
+                                        <option value="Tutorías">Tutorías</option>
+                                        <option value="Académico">Académico</option>
+                                        <option value="Docentes">Docentes</option>
+                                        <option value="Consultas">Consultas</option>
+                                        <option value="Otros">Otros</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="ceut-field">
+                                <label for="qMensaje"><i class="fas fa-message"></i> Mensaje *</label>
+                                <textarea class="ceut-textarea" id="qMensaje" maxlength="2000" placeholder="Contanos qué pasó o qué proponés…" required></textarea>
+                                <div class="ceut-ayuda">
+                                    <span>Entre 10 y 2000 caracteres.</span>
+                                    <span class="ceut-contador" id="qContador">0 / 2000 caracteres</span>
+                                </div>
+                            </div>
+
+                            <div class="ceut-field">
+                                <label for="qContacto"><i class="fas fa-address-card"></i> Contacto <span class="ceut-opcional">(opcional)</span></label>
+                                <input class="ceut-input" type="text" id="qContacto" maxlength="120" placeholder="Email o WhatsApp, si querés recibir una respuesta" />
+                            </div>
+
+                            <div class="ceut-error" id="qError"></div>
+                            <div class="ceut-form-actions">
+                                <button type="submit" class="btn-primary" id="qEnviar"><i class="fas fa-paper-plane"></i> Enviar mensaje</button>
+                                <span class="ceut-estado-envio" id="qStatus"></span>
+                            </div>
+                        </form>
                     </div>
+
                     <div class="card-white">
-                        <h3><i class="fas fa-table"></i> Ver Respuestas</h3>
+                        <h3><i class="fas fa-comments"></i> Ver Respuestas</h3>
                         <p style="font-size:0.8rem; color:var(--texto-claro); margin-bottom:12px;">
-                            <i class="fas fa-eye"></i> Consulta el estado de las quejas enviadas.
+                            <i class="fas fa-eye"></i> Consultá las respuestas publicadas por el centro.
                         </p>
-                        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT5YVkW9zyMRJ3GdYnhBIF11tBJ1KmEMSBcI5yGKUF8YMY6jLVSCbzBtZ4JpbaHRsmSr-9XJLnbkuLH/pubhtml?widget=true&amp;headers=false" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:var(--azul);">
-                            <i class="fas fa-external-link-alt"></i> Ver respuestas
-                        </a>
+                        <div class="ceut-filtros">
+                            <input class="ceut-input" type="search" id="fBuscar" placeholder="Buscar por texto…" aria-label="Buscar respuestas" />
+                            <select class="ceut-select" id="fTipoRespuesta" aria-label="Filtrar por tipo">
+                                <option value="">Todos los tipos</option>
+                                <option value="Queja">Queja</option>
+                                <option value="Propuesta">Propuesta</option>
+                                <option value="Sugerencia">Sugerencia</option>
+                                <option value="Consulta">Consulta</option>
+                            </select>
+                            <select class="ceut-select" id="fCategoriaRespuesta" aria-label="Filtrar por categoría">
+                                <option value="">Todas las categorías</option>
+                                <option value="Tutorías">Tutorías</option>
+                                <option value="Académico">Académico</option>
+                                <option value="Docentes">Docentes</option>
+                                <option value="Consultas">Consultas</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+                        <div class="ceut-resultados" id="respuestasCount"></div>
+                        <div class="ceut-lista" id="respuestasLista"></div>
                     </div>
                 </div>
             </div>
 
             <!-- TAB 2: Tutorías -->
             <div id="tab-tutorias" class="tab-content-campus">
-                <div class="grid-2" style="grid-template-columns: 1fr;">
-                    <div class="card-white" style="max-width: 600px; margin: 0 auto;">
-                        <h3><i class="fas fa-chalkboard-user"></i> Consultar Tutorías</h3>
-                        <p style="font-size:0.8rem; color:var(--texto-claro); margin-bottom:12px;">
-                            <i class="fas fa-calendar-alt"></i> Disponible todo el año · <i class="fas fa-clock"></i> Actualización automática
-                        </p>
-                        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vR6ngqTuRbxC-RfJ9QWp0rNC4oAvkLE-1aAWh5ewM_8LBriF58wffQOxZY1VGtRuUpbuQqEP1IDG4II/pubhtml?widget=true&amp;headers=false" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%; justify-content:center;">
-                            <i class="fas fa-external-link-alt"></i> Ver planilla de Tutorías
-                        </a>
+                <div class="card-white">
+                    <h3><i class="fas fa-chalkboard-user"></i> Consultar Tutorías</h3>
+                    <p style="font-size:0.8rem; color:var(--texto-claro); margin-bottom:12px;">
+                        <i class="fas fa-calendar-alt"></i> Disponible todo el año · <i class="fas fa-clock"></i> Actualizado por el centro
+                    </p>
+                    <div class="ceut-filtros" style="grid-template-columns: 1fr;">
+                        <select class="ceut-select" id="fMateriaTutoria" aria-label="Filtrar por materia">
+                            <option value="">Todas las materias</option>
+                        </select>
                     </div>
+                    <div class="ceut-resultados" id="tutoriasCount"></div>
+                    <div class="ceut-tutorias" id="tutoriasLista"></div>
                 </div>
             </div>
 
@@ -380,7 +456,7 @@
         // ===== SERVICE WORKER =====
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
+                navigator.serviceWorker.register('sw.js')
                     .then(registration => console.log('SW registrado:', registration))
                     .catch(error => console.log('Error SW:', error));
             });
@@ -389,5 +465,7 @@
 
     <script src="js/effects.js" defer></script>
     <script src="chatbot.js" defer></script>
+    <script src="js/config.js"></script>
+    <script src="js/campus.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,334 @@
+/* ============================================================
+   campus.css · Buzón y tutorías propias (reemplaza Google Forms)
+   Usa las variables de theme.css: funciona en modo claro y oscuro.
+   ============================================================ */
+
+:root {
+    --ceut-pendiente: #6B7280;
+    --ceut-revision: #2563EB;
+    --ceut-respondido: #16A34A;
+    --ceut-superficie: var(--card-bg);
+    --ceut-superficie-2: var(--gris);
+    --ceut-linea: var(--border-color);
+    --ceut-texto: var(--texto);
+    --ceut-texto-claro: var(--texto-claro);
+}
+
+[data-theme="dark"] {
+    --ceut-pendiente: #9BA9BF;
+    --ceut-revision: #7EA9FF;
+    --ceut-respondido: #6EE7A8;
+}
+
+/* ---------- Aviso de modo demo ---------- */
+.ceut-demo-notice {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px dashed var(--naranja);
+    background: rgba(245, 124, 0, 0.08);
+    color: var(--ceut-texto);
+    font-size: 0.82rem;
+}
+.ceut-demo-notice.is-visible { display: flex; }
+.ceut-demo-notice i { color: var(--naranja); font-size: 1.05rem; }
+
+/* ---------- Formulario ---------- */
+.ceut-form { display: grid; gap: 16px; }
+.ceut-field { display: grid; gap: 6px; }
+.ceut-field label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ceut-texto);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.ceut-field label i { color: var(--naranja); }
+.ceut-field .ceut-opcional { color: var(--ceut-texto-claro); font-weight: 500; }
+
+.ceut-input,
+.ceut-select,
+.ceut-textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 11px;
+    border: 1px solid var(--ceut-linea);
+    background: var(--ceut-superficie-2);
+    color: var(--ceut-texto);
+    font-family: inherit;
+    font-size: 0.86rem;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+.ceut-textarea { min-height: 132px; resize: vertical; line-height: 1.6; }
+.ceut-input::placeholder,
+.ceut-textarea::placeholder { color: var(--ceut-texto-claro); opacity: 0.8; }
+.ceut-input:focus,
+.ceut-select:focus,
+.ceut-textarea:focus {
+    border-color: var(--naranja);
+    box-shadow: 0 0 0 3px rgba(245, 124, 0, 0.14);
+}
+.ceut-input.ceut-invalido,
+.ceut-select.ceut-invalido,
+.ceut-textarea.ceut-invalido { border-color: #DC2626; }
+
+.ceut-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ceut-ayuda { display: flex; justify-content: space-between; gap: 10px; font-size: 0.72rem; color: var(--ceut-texto-claro); }
+.ceut-contador.ceut-limite { color: #DC2626; font-weight: 700; }
+.ceut-error { font-size: 0.74rem; color: #DC2626; min-height: 1em; }
+
+.ceut-form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ceut-form-actions .btn-primary { border: 0; cursor: pointer; }
+.ceut-form-actions .btn-primary[disabled] { opacity: 0.6; cursor: wait; transform: none; }
+.ceut-estado-envio { font-size: 0.78rem; color: var(--ceut-texto-claro); }
+.ceut-estado-envio.ceut-ok { color: var(--ceut-respondido); font-weight: 700; }
+.ceut-estado-envio.ceut-error { color: #DC2626; font-weight: 700; }
+
+/* ---------- Confirmación ---------- */
+.ceut-confirmacion {
+    display: none;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(22, 163, 74, 0.35);
+    background: rgba(22, 163, 74, 0.09);
+    font-size: 0.85rem;
+}
+.ceut-confirmacion.is-visible { display: block; }
+.ceut-confirmacion strong { display: block; color: var(--ceut-respondido); margin-bottom: 4px; }
+.ceut-ticket {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--ceut-superficie);
+    border: 1px solid var(--ceut-linea);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+/* ---------- Filtros ---------- */
+.ceut-filtros {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.ceut-filtros .ceut-input,
+.ceut-filtros .ceut-select { font-size: 0.75rem; padding: 9px 8px; }
+.ceut-resultados { font-size: 0.75rem; color: var(--ceut-texto-claro); margin-bottom: 12px; }
+
+/* ---------- Tarjetas de mensajes ---------- */
+.ceut-lista { display: grid; gap: 14px; }
+.ceut-mensaje {
+    padding: 17px 18px;
+    border-radius: var(--radio);
+    border: 1px solid var(--ceut-linea);
+    background: var(--ceut-superficie);
+    box-shadow: var(--sombra);
+}
+.ceut-mensaje-cab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+.ceut-mensaje-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+.ceut-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    background: rgba(26, 58, 107, 0.09);
+    color: var(--azul-claro);
+    border: 1px solid rgba(43, 91, 140, 0.2);
+}
+.ceut-chip.ceut-chip-naranja {
+    background: rgba(245, 124, 0, 0.12);
+    color: var(--naranja);
+    border-color: rgba(245, 124, 0, 0.28);
+}
+.ceut-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+.ceut-estado::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.ceut-estado[data-estado="pendiente"] { color: var(--ceut-pendiente); }
+.ceut-estado[data-estado="en_revision"] { color: var(--ceut-revision); }
+.ceut-estado[data-estado="respondido"] { color: var(--ceut-respondido); }
+.ceut-mensaje-fecha { font-size: 0.7rem; color: var(--ceut-texto-claro); }
+.ceut-mensaje-texto { font-size: 0.86rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ceut-respuesta {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--naranja);
+    border-radius: 0 10px 10px 0;
+    background: var(--ceut-superficie-2);
+}
+.ceut-respuesta strong {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.74rem;
+    color: var(--naranja);
+    margin-bottom: 5px;
+}
+.ceut-respuesta p { margin: 0; font-size: 0.83rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.ceut-vacio {
+    padding: 28px 18px;
+    text-align: center;
+    border: 1px dashed var(--ceut-linea);
+    border-radius: var(--radio);
+    color: var(--ceut-texto-claro);
+    font-size: 0.85rem;
+}
+.ceut-vacio i { display: block; font-size: 1.6rem; color: var(--naranja); margin-bottom: 8px; }
+
+/* ---------- Tutorías ---------- */
+.ceut-tutorias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ceut-tutor {
+    display: flex;
+    gap: 14px;
+    padding: 17px 18px;
+    border-radius: var(--radio);
+    border: 1px solid var(--ceut-linea);
+    background: var(--ceut-superficie);
+    box-shadow: var(--sombra);
+}
+.ceut-tutor-icono {
+    flex: 0 0 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(245, 124, 0, 0.12);
+    color: var(--naranja);
+}
+.ceut-tutor h4 { font-size: 0.92rem; margin-bottom: 3px; }
+.ceut-tutor .ceut-tutor-nombre { font-size: 0.78rem; color: var(--ceut-texto-claro); }
+.ceut-tutor .ceut-tutor-horario {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--azul-claro);
+}
+
+/* ---------- Panel de administración ---------- */
+.admin-login {
+    max-width: 440px;
+    margin: 34px auto;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid var(--ceut-linea);
+    background: var(--ceut-superficie);
+    box-shadow: var(--sombra);
+}
+.admin-login h2 { font-size: 1.15rem; margin-bottom: 6px; }
+.admin-login p { font-size: 0.82rem; color: var(--ceut-texto-claro); margin-bottom: 20px; }
+.admin-cab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+.admin-cab h2 { font-size: 1.25rem; }
+.admin-seccion { margin-top: 26px; }
+.admin-seccion > h3 {
+    font-size: 0.98rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.admin-seccion > h3 i { color: var(--naranja); }
+.admin-toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.admin-toolbar .ceut-select, .admin-toolbar .ceut-input { width: auto; min-width: 170px; }
+.admin-item {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid var(--ceut-linea);
+    background: var(--ceut-superficie);
+    margin-bottom: 12px;
+}
+.admin-item-cab { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.admin-item-acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
+.admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--ceut-linea);
+    background: var(--ceut-superficie-2);
+    color: var(--ceut-texto);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color var(--transition), transform var(--transition);
+}
+.admin-btn:hover { border-color: var(--naranja); transform: translateY(-1px); }
+.admin-btn.ceut-primario { background: var(--naranja); border-color: var(--naranja); color: #fff; }
+.admin-btn.ceut-peligro { color: #DC2626; }
+.admin-editor { display: grid; gap: 10px; margin-top: 12px; }
+.admin-tutorias-lista { display: grid; gap: 10px; }
+.admin-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--ceut-linea);
+    background: var(--ceut-superficie);
+    font-size: 0.84rem;
+}
+.admin-fila strong { display: block; font-size: 0.86rem; }
+.admin-fila small { color: var(--ceut-texto-claro); }
+.admin-alerta {
+    display: none;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    margin-bottom: 16px;
+    background: rgba(220, 38, 38, 0.1);
+    color: #DC2626;
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+.admin-alerta.is-visible { display: block; }
+
+@media (max-width: 820px) {
+    .ceut-filtros { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+    .ceut-fila, .ceut-tutorias { grid-template-columns: 1fr; }
+    .ceut-filtros { grid-template-columns: 1fr; }
+    .ceut-tutorias { display: grid; }
+}

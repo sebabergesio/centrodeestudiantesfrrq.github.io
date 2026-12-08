@@ -1,18 +1,19 @@
-const CACHE_NAME = 'ceut-feti-v4';
+const CACHE_NAME = 'ceut-feti-v5';
 const urlsToCache = [
     './',
     './index.html',
     './campus.html',
     './academico.html',
     './servicios.html',
-    './equipo.html',
     './ayuda.html',
+    './admin.html',
     './chatbot.js',
     './chatbot.css',
     './css/theme.css',
+    './css/campus.css',
     './js/effects.js',
     './manifest.json',
-    'https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap',
+    'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css'
 ];
 
@@ -37,7 +38,14 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-    // No interceptar requests de Google Forms/Sheets
+    // Nunca cachear la API de Supabase ni la configuración:
+    // las respuestas y tutorías deben leerse siempre del servidor.
+    const url = new URL(event.request.url);
+    if (url.hostname.endsWith('.supabase.co') || url.pathname.endsWith('/config.js')) {
+        return;
+    }
+
+    // No interceptar requests de Google Forms/Sheets (enlaces que quedan en otras páginas).
     if (event.request.url.includes('docs.google.com')) {
         return;
     }
