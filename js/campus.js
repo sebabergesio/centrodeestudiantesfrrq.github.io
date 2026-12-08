@@ -159,6 +159,21 @@
             });
         },
 
+        /* Consulta privada: solo el mensaje que coincida con código + contacto */
+        consultarMensaje: function (codigo, contacto) {
+            if (DEMO) {
+                var encontrado = demoLeer(LS_MENSAJES).find(function (m) {
+                    return m.codigo && m.codigo.toLowerCase() === codigo.toLowerCase()
+                        && m.contacto && m.contacto.toLowerCase() === contacto.toLowerCase();
+                });
+                return Promise.resolve(encontrado || null);
+            }
+            return request('/rest/v1/rpc/consultar_mensaje', {
+                method: 'POST',
+                body: { p_codigo: codigo, p_email: contacto }
+            }).then(function (datos) { return Array.isArray(datos) ? datos[0] : datos; });
+        },
+
         /* ---------- Administración ---------- */
         login: function (email, password) {
             if (DEMO) {
@@ -254,6 +269,22 @@
             return request('/rest/v1/tutorias?id=eq.' + encodeURIComponent(id), {
                 method: 'PATCH', token: token, prefer: 'return=representation', body: datos
             });
+        },
+
+        borrarTutoria: function (id, token) {
+            if (DEMO) {
+                demoGuardar(LS_TUTORIAS, demoLeer(LS_TUTORIAS).filter(function (t) { return String(t.id) !== String(id); }));
+                return Promise.resolve(null);
+            }
+            return request('/rest/v1/tutorias?id=eq.' + encodeURIComponent(id), { method: 'DELETE', token: token });
+        },
+
+        contarPendientes: function (token) {
+            if (DEMO) {
+                return Promise.resolve(demoLeer(LS_MENSAJES).filter(function (m) { return m.estado === 'pendiente'; }).length);
+            }
+            return request('/rest/v1/mensajes?select=id&estado=eq.pendiente', { token: token })
+                .then(function (datos) { return datos.length; });
         }
     };
 
@@ -446,6 +477,41 @@
             if (btn.dataset.tab === 'tab-tutorias') cargarTutorias();
         });
     });
+
+    /* ---------- Seguimiento privado ---------- */
+    var formSeguimiento = $('#seguimientoForm');
+    if (formSeguimiento) {
+        formSeguimiento.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var codigo = $('#sCodigo').value.trim();
+            var contacto = $('#sContacto').value.trim();
+            var estado = $('#sEstado');
+            var resultado = $('#sResultado');
+
+            if (!codigo || !contacto) {
+                estado.textContent = 'Completá el código y el contacto.';
+                estado.className = 'ceut-estado-envio ceut-error';
+                return;
+            }
+            estado.textContent = 'Buscando…';
+            estado.className = 'ceut-estado-envio';
+            resultado.innerHTML = '';
+
+            api.consultarMensaje(codigo, contacto).then(function (fila) {
+                if (!fila) {
+                    estado.textContent = '';
+                    resultado.innerHTML = '<div class="ceut-vacio"><i class="fas fa-magnifying-glass"></i>No encontramos un mensaje con ese código y contacto.</div>';
+                    return;
+                }
+                estado.textContent = 'Encontrado.';
+                estado.className = 'ceut-estado-envio ceut-ok';
+                resultado.innerHTML = pintarMensaje(fila);
+            }).catch(function (err) {
+                estado.textContent = 'No se pudo consultar: ' + err.message;
+                estado.className = 'ceut-estado-envio ceut-error';
+            });
+        });
+    }
 
     cargarRespuestas();
     cargarTutorias();

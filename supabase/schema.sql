@@ -81,3 +81,21 @@ drop policy if exists "Admin gestiona tutorias" on public.tutorias;
 create policy "Admin gestiona tutorias"
     on public.tutorias for all to authenticated
     using (true) with check (true);
+
+-- ---------- Consulta privada por código + email ----------
+-- Permite que cada persona vea solo su mensaje, sin exponer la tabla completa.
+create or replace function public.consultar_mensaje(p_codigo text, p_email text)
+returns table (codigo text, estado text, respuesta text, created_at timestamptz, mensaje text)
+language sql
+security definer
+set search_path = public
+as $$
+    select codigo, estado, respuesta, created_at, mensaje
+    from public.mensajes
+    where upper(codigo) = upper(p_codigo)
+      and lower(coalesce(contacto, '')) = lower(p_email)
+    limit 1;
+$$;
+
+revoke all on function public.consultar_mensaje(text, text) from public;
+grant execute on function public.consultar_mensaje(text, text) to anon, authenticated;

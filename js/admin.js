@@ -13,6 +13,8 @@
     var token = sessionStorage.getItem(TOKEN_KEY) || '';
     var mensajes = [];
     var tutorias = [];
+    var pendientesAnteriores = null;
+    var avisosActivos = false;
 
     function $(sel) { return document.querySelector(sel); }
     function escapar(v) {
@@ -92,10 +94,16 @@
         var destino = $('#adminMensajes');
         if (!destino) return;
         var filtro = $('#adminFiltroEstado') ? $('#adminFiltroEstado').value : '';
-        var visibles = mensajes.filter(function (m) { return !filtro || m.estado === filtro; });
+        var busqueda = $('#adminBuscar') ? $('#adminBuscar').value.toLowerCase().trim() : '';
+        var visibles = mensajes.filter(function (m) {
+            if (filtro && m.estado !== filtro) return false;
+            if (!busqueda) return true;
+            return [m.codigo, m.tipo, m.categoria, m.mensaje, m.contacto]
+                .join(' ').toLowerCase().indexOf(busqueda) !== -1;
+        });
         destino.innerHTML = visibles.length
             ? visibles.map(pintarMensaje).join('')
-            : '<div class="ceut-vacio"><i class="fas fa-inbox"></i>No hay mensajes en este estado.</div>';
+            : '<div class="ceut-vacio"><i class="fas fa-inbox"></i>' + ((filtro || busqueda) ? 'No hay mensajes con esos filtros.' : 'Todavía no hay mensajes.') + '</div>';
         var c = $('#adminMensajesCount');
         if (c) c.textContent = visibles.length + ' mensaje(s)';
     }
@@ -104,6 +112,10 @@
         return api.todosLosMensajes(token).then(function (datos) {
             mensajes = datos || [];
             filtrarMensajes();
+            var pendientes = mensajes.filter(function (m) { return m.estado === 'pendiente'; }).length;
+            var badge = $('#adminPendientes');
+            if (badge) badge.textContent = pendientes + ' pendiente(s)';
+            pendientesAnteriores = pendientes;
         }).catch(manejarError);
     }
 
@@ -116,6 +128,7 @@
         html += '<div class="admin-item-acciones">';
         html += '<button type="button" class="admin-btn" data-accion="editar"><i class="fas fa-pen"></i> Editar</button>';
         html += '<button type="button" class="admin-btn" data-accion="activa"><i class="fas ' + (t.activa ? 'fa-eye-slash' : 'fa-eye') + '"></i> ' + (t.activa ? 'Desactivar' : 'Activar') + '</button>';
+        html += '<button type="button" class="admin-btn ceut-peligro" data-accion="borrar"><i class="fas fa-trash"></i> Eliminar</button>';
         html += '</div>';
         html += '<div class="admin-editor" style="display:none">';
         html += '<input class="ceut-input edit-materia" value="' + escapar(t.materia) + '" placeholder="Materia">';
@@ -126,13 +139,22 @@
         return html;
     }
 
+    function filtrarTutorias() {
+        var destino = $('#adminTutorias');
+        if (!destino) return;
+        var busqueda = $('#adminBuscarTutoria') ? $('#adminBuscarTutoria').value.toLowerCase().trim() : '';
+        var visibles = tutorias.filter(function (t) {
+            return !busqueda || [t.materia, t.tutor, t.horario].join(' ').toLowerCase().indexOf(busqueda) !== -1;
+        });
+        destino.innerHTML = visibles.length
+            ? visibles.map(pintarTutoria).join('')
+            : '<div class="ceut-vacio"><i class="fas fa-mug-hot"></i>' + (busqueda ? 'No hay tutorías con ese filtro.' : 'Todavía no hay tutorías cargadas.') + '</div>';
+    }
+
     function cargarTutorias() {
         return api.todasLasTutorias(token).then(function (datos) {
             tutorias = datos || [];
-            var destino = $('#adminTutorias');
-            if (destino) destino.innerHTML = tutorias.length
-                ? tutorias.map(pintarTutoria).join('')
-                : '<div class="ceut-vacio"><i class="fas fa-mug-hot"></i>Todavía no hay tutorías cargadas.</div>';
+            filtrarTutorias();
         }).catch(manejarError);
     }
 
@@ -172,6 +194,10 @@
 
     var filtroEstado = $('#adminFiltroEstado');
     if (filtroEstado) filtroEstado.addEventListener('input', filtrarMensajes);
+    var buscarMensajes = $('#adminBuscar');
+    if (buscarMensajes) buscarMensajes.addEventListener('input', filtrarMensajes);
+    var buscarTutorias = $('#adminBuscarTutoria');
+    if (buscarTutorias) buscarTutorias.addEventListener('input', filtrarTutorias);
 
     var listaMensajes = $('#adminMensajes');
     if (listaMensajes) {
@@ -225,6 +251,12 @@
                     .then(function () { notificar('Tutoría actualizada.'); recargarTodo(); }).catch(manejarError);
                 return;
             }
+            if (accion === 'borrar') {
+                if (!window.confirm('¿Eliminar esta tutoría?')) return;
+                api.borrarTutoria(id, token)
+                    .then(function () { notificar('Tutoría eliminada.'); recargarTodo(); }).catch(manejarError);
+                return;
+            }
             if (accion === 'guardar-edit') {
                 var datos = {
                     materia: $('.edit-materia', fila).value.trim(),
@@ -255,6 +287,41 @@
             }).catch(manejarError);
         });
     }
+
+    /* ---------- Avisos de nuevos mensajes ---------- */
+    function actualizarPendientes() {
+        if (!token) return;
+        api.contarPendientes(token).then(function (n) {
+            var badge = $('#adminPendientes');
+            if (badge) badge.textContent = n + ' pendiente(s)';
+            if (pendientesAnteriores !== null && n > pendientesAnteriores && avisosActivos &&
+                'Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification('Nuevo mensaje para el Centro de Estudiantes', {
+                        body: 'Hay ' + n + ' mensaje(s) pendiente(s) de revisión.'
+                    });
+                } catch (e) { /* notificaciones no disponibles */ }
+            }
+            pendientesAnteriores = n;
+        }).catch(function () { /* silencioso: es solo un chequeo periódico */ });
+    }
+
+    var btnAvisos = $('#adminAvisos');
+    if (btnAvisos) {
+        btnAvisos.addEventListener('click', function () {
+            if (!('Notification' in window)) { notificar('Este navegador no admite avisos.'); return; }
+            Notification.requestPermission().then(function (permiso) {
+                if (permiso === 'granted') {
+                    avisosActivos = true;
+                    btnAvisos.innerHTML = '<i class="fas fa-bell"></i> Avisos activados';
+                    notificar('Te avisaremos cuando lleguen nuevos mensajes.');
+                } else {
+                    notificar('Permiso denegado: no se pueden enviar avisos.');
+                }
+            });
+        });
+    }
+    window.setInterval(actualizarPendientes, 30000);
 
     if (token) { sesionActiva(true); recargarTodo(); }
     else sesionActiva(false);

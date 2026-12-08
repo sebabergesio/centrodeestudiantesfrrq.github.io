@@ -46,6 +46,7 @@ window.CEUT_CONFIG = {
 
 - **Campus > Quejas / Propuestas**: formulario propio; al enviar se genera un ticket.
 - **Campus > Ver Respuestas**: solo se muestran los mensajes que el centro publicó (`en_revision` o `respondido`).
+- **Campus > Seguí tu mensaje**: consulta privada por código + el email/WhatsApp usado al enviar (función `consultar_mensaje`).
 - **Campus > Tutorías**: listado activo, filtrable por materia.
 - **`admin.html`**: login con el usuario creado en el paso 1. Permite responder mensajes, marcarlos en revisión, eliminarlos y cargar/editar/activar tutorías.
 
