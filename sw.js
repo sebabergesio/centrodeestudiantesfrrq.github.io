@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ceut-feti-v8';
+const CACHE_NAME = 'ceut-feti-v10';
 const urlsToCache = [
     './',
     './index.html',
@@ -11,6 +11,11 @@ const urlsToCache = [
     './chatbot.css',
     './css/theme.css',
     './css/campus.css',
+    './css/novedades.css',
+    './js/campus.js',
+    './js/config.js',
+    './js/novedades.js',
+    './js/admin.js',
     './js/effects.js',
     './manifest.json',
     'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',

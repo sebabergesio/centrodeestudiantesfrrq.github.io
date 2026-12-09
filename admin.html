@@ -115,6 +115,58 @@
                     <div class="admin-tutorias-lista" id="adminTutorias"></div>
                 </div>
 
+                <div class="admin-seccion">
+                    <h3><i class="fas fa-newspaper"></i> Novedades del inicio</h3>
+                    <form class="ceut-form" id="adminNovedadForm">
+                        <input type="hidden" id="nId" />
+                        <div class="ceut-fila">
+                            <div class="ceut-field">
+                                <label for="nTitulo"><i class="fas fa-heading"></i> Título</label>
+                                <input class="ceut-input" type="text" id="nTitulo" maxlength="150" required placeholder="Ej. Inscripción a finales" />
+                            </div>
+                            <div class="ceut-field">
+                                <label for="nTag"><i class="fas fa-tag"></i> Etiqueta</label>
+                                <input class="ceut-input" type="text" id="nTag" maxlength="40" placeholder="Ej. Académico" />
+                            </div>
+                        </div>
+                        <div class="ceut-field">
+                            <label for="nResumen"><i class="fas fa-align-left"></i> Resumen (se ve en el slider)</label>
+                            <textarea class="ceut-textarea" id="nResumen" maxlength="300" style="min-height:80px" required placeholder="Una o dos frases para invitar a leer la novedad."></textarea>
+                        </div>
+                        <div class="ceut-field">
+                            <label for="nContenido"><i class="fas fa-file-lines"></i> Contenido completo (se ve al hacer clic)</label>
+                            <textarea class="ceut-textarea" id="nContenido" required placeholder="Todo el texto de la novedad..."></textarea>
+                        </div>
+                        <div class="ceut-field">
+                            <label for="nImagen"><i class="fas fa-image"></i> Foto de la novedad (opcional)</label>
+                            <input class="ceut-input" type="file" id="nImagen" accept="image/*" />
+                            <div class="ceut-ayuda"><span>Formatos sugeridos: <strong>horizontal 1920 × 1080</strong> o <strong>vertical 1080 × 1920</strong>. Si la imagen es más grande o más chica, se adapta automáticamente. JPG o PNG.</span></div>
+                        </div>
+                        <div class="ceut-fila">
+                            <div class="ceut-field">
+                                <label for="nFormato"><i class="fas fa-object-group"></i> Formato de publicación</label>
+                                <select class="ceut-select" id="nFormato">
+                                    <option value="horizontal">Horizontal · 1920 × 1080</option>
+                                    <option value="vertical">Vertical · 1080 × 1920</option>
+                                </select>
+                            </div>
+                            <div class="ceut-field">
+                                <label for="nOrden"><i class="fas fa-sort-numeric-down"></i> Orden</label>
+                                <input class="ceut-input" type="number" id="nOrden" value="0" />
+                            </div>
+                        </div>
+                        <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; font-weight:700;">
+                            <input type="checkbox" id="nActiva" checked /> Publicar en el inicio
+                        </label>
+                        <div class="ceut-ayuda"><span>Si lo desmarcás, la novedad queda como <strong>borrador</strong>: solo se ve en este panel y no aparece en la página pública. Podés publicarla cuando quieras con el botón "Publicar".</span></div>
+                        <div class="admin-item-acciones">
+                            <button type="submit" class="admin-btn ceut-primario" id="nGuardar"><i class="fas fa-plus"></i> Agregar novedad</button>
+                            <button type="button" class="admin-btn" id="nCancelar" style="display:none"><i class="fas fa-xmark"></i> Cancelar edición</button>
+                        </div>
+                    </form>
+                    <div class="admin-tutorias-lista" id="adminNovedades" style="margin-top:16px"></div>
+                </div>
+
             </div>
 
         </div>

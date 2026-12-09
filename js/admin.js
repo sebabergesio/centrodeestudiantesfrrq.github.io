@@ -13,6 +13,7 @@
     var token = sessionStorage.getItem(TOKEN_KEY) || '';
     var mensajes = [];
     var tutorias = [];
+    var novedades = [];
     var pendientesAnteriores = null;
     var avisosActivos = false;
 
@@ -158,9 +159,49 @@
         }).catch(manejarError);
     }
 
+    /* ---------- Novedades ---------- */
+    function pintarNovedad(n) {
+        var img = n.imagen_url
+            ? '<img class="admin-novedad-img" src="' + escapar(n.imagen_url) + '" alt="" />'
+            : '<div class="admin-novedad-sin"><i class="fas fa-newspaper"></i></div>';
+        var html = '<div class="admin-fila" data-id="' + escapar(n.id) + '">';
+        html += img;
+        html += '<div style="flex:1; min-width:180px"><strong>' + escapar(n.titulo) + '</strong>';
+        html += '<small>' + escapar(n.tag || 'Novedad') + ' · ' + (n.formato === 'vertical' ? 'Vertical' : 'Horizontal') + ' · orden ' + escapar(n.orden || 0) + (n.activa ? '' : ' · <b>Borrador</b>') + '</small>';
+        html += '<div class="ceut-tutor-nombre" style="margin-top:4px">' + escapar(n.resumen || '') + '</div></div>';
+        html += '<div class="admin-item-acciones">';
+        html += '<button type="button" class="admin-btn" data-accion="editar"><i class="fas fa-pen"></i> Editar</button>';
+        html += '<button type="button" class="admin-btn" data-accion="activa"><i class="fas ' + (n.activa ? 'fa-eye-slash' : 'fa-eye') + '"></i> ' + (n.activa ? 'Desactivar' : 'Publicar') + '</button>';
+        html += '<button type="button" class="admin-btn ceut-peligro" data-accion="borrar"><i class="fas fa-trash"></i> Eliminar</button>';
+        html += '</div></div>';
+        return html;
+    }
+
+    function cargarNovedades() {
+        return api.todasLasNovedades(token).then(function (datos) {
+            novedades = datos || [];
+            var destino = $('#adminNovedades');
+            if (destino) destino.innerHTML = novedades.length
+                ? novedades.map(pintarNovedad).join('')
+                : '<div class="ceut-vacio"><i class="fas fa-newspaper"></i>Todavía no hay novedades cargadas.</div>';
+        }).catch(manejarError);
+    }
+
+    function limpiarFormNovedad() {
+        var form = $('#adminNovedadForm');
+        if (!form) return;
+        form.reset();
+        $('#nId').value = '';
+        $('#nOrden').value = '0';
+        $('#nFormato').value = 'horizontal';
+        $('#nActiva').checked = true;
+        $('#nGuardar').innerHTML = '<i class="fas fa-plus"></i> Agregar novedad';
+        $('#nCancelar').style.display = 'none';
+    }
+
     function recargarTodo() {
         limpiarError();
-        return Promise.all([cargarMensajes(), cargarTutorias()]);
+        return Promise.all([cargarMensajes(), cargarTutorias(), cargarNovedades()]);
     }
 
     /* ---------- Eventos ---------- */
@@ -285,6 +326,89 @@
                 notificar('Tutoría agregada.');
                 recargarTodo();
             }).catch(manejarError);
+        });
+    }
+
+    /* ---------- Eventos de novedades ---------- */
+    var formNovedad = $('#adminNovedadForm');
+    if (formNovedad) {
+        formNovedad.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var titulo = $('#nTitulo').value.trim();
+            var resumen = $('#nResumen').value.trim();
+            var contenido = $('#nContenido').value.trim();
+            if (titulo.length < 3 || !resumen || !contenido) { error('Completá título, resumen y contenido.'); return; }
+
+            var id = $('#nId').value;
+            var actual = novedades.find(function (n) { return String(n.id) === String(id); });
+            var archivo = $('#nImagen').files[0];
+            var datos = {
+                titulo: titulo,
+                resumen: resumen,
+                contenido: contenido,
+                tag: $('#nTag').value.trim(),
+                formato: $('#nFormato').value,
+                orden: parseInt($('#nOrden').value, 10) || 0,
+                activa: $('#nActiva').checked
+            };
+
+            function guardar(imagenUrl) {
+                if (imagenUrl) datos.imagen_url = imagenUrl;
+                var promesa = id ? api.actualizarNovedad(id, datos, token) : api.guardarNovedad(datos, token);
+                promesa.then(function () {
+                    notificar(id ? 'Novedad actualizada.' : 'Novedad publicada.');
+                    limpiarFormNovedad();
+                    recargarTodo();
+                }).catch(manejarError);
+            }
+
+            if (archivo) {
+                notificar('Subiendo imagen…');
+                api.subirImagen(archivo, token).then(guardar).catch(manejarError);
+            } else {
+                guardar(actual ? actual.imagen_url : null);
+            }
+        });
+    }
+
+    var cancelarNovedad = $('#nCancelar');
+    if (cancelarNovedad) cancelarNovedad.addEventListener('click', limpiarFormNovedad);
+
+    var listaNovedades = $('#adminNovedades');
+    if (listaNovedades) {
+        listaNovedades.addEventListener('click', function (e) {
+            var boton = e.target.closest('button[data-accion]');
+            if (!boton) return;
+            var fila = boton.closest('.admin-fila');
+            var id = fila && fila.dataset.id;
+            var n = novedades.find(function (x) { return String(x.id) === String(id); });
+            if (!n) return;
+            var accion = boton.dataset.accion;
+
+            if (accion === 'editar') {
+                $('#nId').value = n.id;
+                $('#nTitulo').value = n.titulo || '';
+                $('#nTag').value = n.tag || '';
+                $('#nResumen').value = n.resumen || '';
+                $('#nContenido').value = n.contenido || '';
+                $('#nOrden').value = n.orden || 0;
+                $('#nFormato').value = n.formato || 'horizontal';
+                $('#nActiva').checked = !!n.activa;
+                $('#nGuardar').innerHTML = '<i class="fas fa-check"></i> Guardar cambios';
+                $('#nCancelar').style.display = '';
+                $('#adminNovedadForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            if (accion === 'activa') {
+                api.actualizarNovedad(id, { activa: !n.activa }, token)
+                    .then(function () { notificar('Novedad actualizada.'); recargarTodo(); }).catch(manejarError);
+                return;
+            }
+            if (accion === 'borrar') {
+                if (!window.confirm('¿Eliminar esta novedad?')) return;
+                api.borrarNovedad(id, token)
+                    .then(function () { notificar('Novedad eliminada.'); recargarTodo(); }).catch(manejarError);
+            }
         });
     }
 

@@ -285,6 +285,67 @@
             }
             return request('/rest/v1/mensajes?select=id&estado=eq.pendiente', { token: token })
                 .then(function (datos) { return datos.length; });
+        },
+
+        /* ---------- Novedades ---------- */
+        novedadesPublicas: function () {
+            if (DEMO) return Promise.resolve(demoLeer('ceut_demo_novedades').filter(function (n) { return n.activa !== false; }));
+            return request('/rest/v1/novedades?select=*&activa=eq.true&order=orden.asc,created_at.desc');
+        },
+
+        todasLasNovedades: function (token) {
+            if (DEMO) return Promise.resolve(demoLeer('ceut_demo_novedades'));
+            return request('/rest/v1/novedades?select=*&order=orden.asc,created_at.desc', { token: token });
+        },
+
+        guardarNovedad: function (datos, token) {
+            if (DEMO) {
+                var lista = demoLeer('ceut_demo_novedades');
+                var fila = Object.assign({ id: 'N' + Date.now(), created_at: new Date().toISOString() }, datos);
+                lista.push(fila);
+                demoGuardar('ceut_demo_novedades', lista);
+                return Promise.resolve([fila]);
+            }
+            return request('/rest/v1/novedades', { method: 'POST', token: token, prefer: 'return=representation', body: datos });
+        },
+
+        actualizarNovedad: function (id, datos, token) {
+            if (DEMO) {
+                var lista = demoLeer('ceut_demo_novedades');
+                var fila = lista.find(function (n) { return String(n.id) === String(id); });
+                if (fila) Object.keys(datos).forEach(function (k) { fila[k] = datos[k]; });
+                demoGuardar('ceut_demo_novedades', lista);
+                return Promise.resolve([fila]);
+            }
+            return request('/rest/v1/novedades?id=eq.' + encodeURIComponent(id), {
+                method: 'PATCH', token: token, prefer: 'return=representation', body: datos
+            });
+        },
+
+        borrarNovedad: function (id, token) {
+            if (DEMO) {
+                demoGuardar('ceut_demo_novedades', demoLeer('ceut_demo_novedades').filter(function (n) { return String(n.id) !== String(id); }));
+                return Promise.resolve(null);
+            }
+            return request('/rest/v1/novedades?id=eq.' + encodeURIComponent(id), { method: 'DELETE', token: token });
+        },
+
+        subirImagen: function (archivo, token) {
+            if (DEMO) return Promise.resolve(URL.createObjectURL(archivo));
+            var extension = (archivo.name.split('.').pop() || 'jpg').replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'jpg';
+            var nombre = 'nov-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + extension;
+            return fetch(URL_BASE + '/storage/v1/object/novedades/' + nombre, {
+                method: 'POST',
+                headers: {
+                    apikey: KEY,
+                    Authorization: 'Bearer ' + (token || KEY),
+                    'Content-Type': archivo.type || 'image/jpeg'
+                },
+                body: archivo
+            }).then(function (res) {
+                if (!res.ok) return res.text().then(function (t) { throw new Error(t); });
+                return URL_BASE + '/storage/v1/object/public/novedades/' + encodeURIComponent(nombre);
+            });
         }
     };
 

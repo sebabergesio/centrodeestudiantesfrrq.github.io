@@ -48,6 +48,7 @@ window.CEUT_CONFIG = {
 - **Campus > Ver Respuestas**: solo se muestran los mensajes que el centro publicó (`en_revision` o `respondido`).
 - **Campus > Seguí tu mensaje**: consulta privada por código + el email/WhatsApp usado al enviar (función `consultar_mensaje`).
 - **Campus > Tutorías**: listado activo, filtrable por materia.
+- **Panel > Novedades del inicio**: alta de noticias con foto; formatos sugeridos horizontal 1920 × 1080 o vertical 1080 × 1920. La imagen se adapta sola aunque sea más grande o más chica. Si se desmarca "Publicar en el inicio", la novedad queda como borrador (solo visible en el panel).
 - **`admin.html`**: login con el usuario creado en el paso 1. Permite responder mensajes, marcarlos en revisión, eliminarlos y cargar/editar/activar tutorías.
 
 Cuando se responde un mensaje, este pasa a `respondido` y aparece en "Ver Respuestas". Si se marca "En revisión", aparece sin respuesta todavía.
