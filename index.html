@@ -328,7 +328,12 @@
         // ===== SERVICE WORKER =====
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
+                navigator.serviceWorker.addEventListener('controllerchange', function () {
+                if (window.__swUpdated) return;
+                window.__swUpdated = true;
+                if (navigator.serviceWorker.controller) window.location.reload();
+            });
+            navigator.serviceWorker.register('sw.js?v=11', { updateViaCache: 'none' })
                     .then(registration => console.log('SW registrado:', registration))
                     .catch(error => console.log('Error SW:', error));
             });

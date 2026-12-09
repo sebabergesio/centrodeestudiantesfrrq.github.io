@@ -216,7 +216,12 @@
 
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function () {
-                    navigator.serviceWorker.register('sw.js').catch(function () {});
+                    navigator.serviceWorker.addEventListener('controllerchange', function () {
+                        if (window.__swUpdated) return;
+                        window.__swUpdated = true;
+                        if (navigator.serviceWorker.controller) window.location.reload();
+                    });
+                    navigator.serviceWorker.register('sw.js?v=11', { updateViaCache: 'none' }).catch(function () {});
                 });
             }
         })();

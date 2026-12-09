@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ceut-feti-v10';
+const CACHE_NAME = 'ceut-feti-v11';
 const urlsToCache = [
     './',
     './index.html',
@@ -25,7 +25,11 @@ const urlsToCache = [
 self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(urlsToCache))
+            .then(cache => Promise.all(urlsToCache.map(url =>
+                fetch(url, { cache: 'reload' })
+                    .then(response => { if (response && response.ok) return cache.put(url, response); })
+                    .catch(() => {})
+            )))
             .then(() => self.skipWaiting())
     );
 });
