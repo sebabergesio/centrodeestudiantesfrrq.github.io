@@ -1044,7 +1044,7 @@
                 window.__swUpdated = true;
                 if (navigator.serviceWorker.controller) window.location.reload();
             });
-            navigator.serviceWorker.register('sw.js?v=11', { updateViaCache: 'none' })
+            navigator.serviceWorker.register('sw.js?v=12', { updateViaCache: 'none' })
                     .then(registration => console.log('SW registrado:', registration))
                     .catch(error => console.log('Error SW:', error));
             });

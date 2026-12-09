@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ceut-feti-v11';
+const CACHE_NAME = 'ceut-feti-v12';
 const urlsToCache = [
     './',
     './index.html',
@@ -56,6 +56,21 @@ self.addEventListener('fetch', event => {
 
     // No interceptar requests de Google Forms/Sheets (enlaces que quedan en otras páginas).
     if (event.request.url.includes('docs.google.com')) {
+        return;
+    }
+
+    // Las páginas HTML siempre se buscan en la red (con copia en caché para offline).
+    // Así una actualización nueva se ve sin tener que limpiar la caché a mano.
+    if (event.request.mode === 'navigate') {
+        event.respondWith(
+            fetch(event.request)
+                .then(response => {
+                    const copia = response.clone();
+                    caches.open(CACHE_NAME).then(cache => cache.put(event.request, copia));
+                    return response;
+                })
+                .catch(() => caches.match(event.request).then(respuesta => respuesta || caches.match('./index.html')))
+        );
         return;
     }
 
