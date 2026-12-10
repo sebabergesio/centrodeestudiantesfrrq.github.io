@@ -77,8 +77,8 @@
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() {
         stop();
-        if (reduce || DATOS.length < 2) return;
-        timer = setInterval(function () { go(indice + 1); }, 6000);
+        if (DATOS.length < 2) return;
+        timer = setInterval(function () { go(indice + 1); }, reduce ? 12000 : 6000);
     }
 
     function abrir(i) {

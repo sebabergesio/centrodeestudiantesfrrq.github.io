@@ -68,7 +68,7 @@
         el.classList.add('reveal');
         el.style.transitionDelay = (Math.min(i % 6, 5) * 60) + 'ms';
     });
-    if ('IntersectionObserver' in window && !reduce) {
+    if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
@@ -242,9 +242,8 @@
         }
         function stop() { if (timer) { clearInterval(timer); timer = null; } }
         function start() {
-            if (reduce) return;
             stop();
-            timer = setInterval(function () { go(index + 1); }, 6000);
+            timer = setInterval(function () { go(index + 1); }, reduce ? 12000 : 6000);
         }
 
         prev.addEventListener('click', function () { go(index - 1); start(); });
