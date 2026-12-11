@@ -26,6 +26,8 @@
     <meta name="twitter:image" content="https://sebabergesio.github.io/centrodeestudiantesfrrq.github.io/archivos/Repositorio%20Logos/Logo_CEUT_FETI.png" />
 
     <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="archivos/icon-192x192.png" />
+    <link rel="shortcut icon" href="favicon.ico" />
     <meta name="theme-color" content="#0A1628" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1044,7 +1046,7 @@
                 window.__swUpdated = true;
                 if (navigator.serviceWorker.controller) window.location.reload();
             });
-            navigator.serviceWorker.register('sw.js?v=13', { updateViaCache: 'none' })
+            navigator.serviceWorker.register('sw.js?v=14', { updateViaCache: 'none' })
                     .then(registration => console.log('SW registrado:', registration))
                     .catch(error => console.log('Error SW:', error));
             });
